@@ -6,8 +6,12 @@ import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.Scanner;
+
+import services.RentalService;
+import services.BrasilTaxService;
 
 public class Program {
 
@@ -65,6 +69,23 @@ public class Program {
 			}
 		}
 		CarRental carRental = new CarRental(start, end, new Car(carModel));
+		System.out.print("Enter price per hour : ");
+		double priceHour = sc.nextDouble(); sc.nextLine();
+		System.out.print("Enter price per day : ");
+		double priceDay = sc.nextDouble(); sc.nextLine();
+		
+		RentalService rs = new RentalService(priceDay, priceHour, new BrasilTaxService());
+		rs.processInvoice(carRental);
+		
+		System.out.println(" ******** Fatura ******** ");
+		System.out.println(carRental.toString());
+		/*System.out.println(
+				Math.ceil(
+					(
+							ChronoUnit.MINUTES.between(carRental.getStart(), carRental.getEnd())
+					) / 60.0
+				)
+		);*/
 	}
 
 }

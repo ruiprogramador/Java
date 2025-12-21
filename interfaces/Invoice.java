@@ -27,15 +27,6 @@ public class Invoice {
 	}
 	
 	public Double totalPayment() {
-		return this.getTax() + this.getTax();
-	}
-
-	@Override
-	public String toString() {
-		StringBuilder sb = new StringBuilder();
-		sb.append("Basic Payment : "); sb.append(this.getBasicPayment()); sb.append("\n");
-		sb.append("Tax : "); sb.append(this.getTax()); sb.append("\n");
-		sb.append("Total Payment : "); sb.append(this.totalPayment());
-		return sb.toString();
+		return this.getBasicPayment() + this.getTax();
 	}
 }

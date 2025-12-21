@@ -32,4 +32,20 @@ public class CarRental {
 	public void setEnd(LocalDateTime end) {
 		this.end = end;
 	}
+
+	public Invoice getInvoice() {
+		return invoice;
+	}
+
+	public void setInvoice(Invoice invoice) {
+		this.invoice = invoice;
+	}
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Basic Payment : "); sb.append(this.invoice.getBasicPayment()); sb.append("\n");
+		sb.append("Tax : "); sb.append(this.invoice.getTax()); sb.append("\n");
+		sb.append("Total Payment : "); sb.append(this.invoice.totalPayment());
+		return sb.toString();
+	}
 }
